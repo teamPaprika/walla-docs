@@ -196,11 +196,11 @@ Throws if the RPC connection is not established.
 field.getEmbedToken(): Promise<string | null>
 ```
 
-Requests an on-demand short-lived **ES256 attestation JWT** (10-minute TTL, cached 60s on the host) proving this custom field is rendered inside Walla. Returns `null` without throwing when not connected or when running inside an older host that does not support `getEmbedToken`.
+Requests an on-demand short-lived **ES256 attestation JWT** (10-minute TTL, cached 60s on the host) for published (`live`) forms, signed with the form, field, and version context approved by Walla at issuance time. Returns `null` without throwing in preview mode, when not connected, or when running inside an older or unconfigured host.
 
 - **JWKS endpoint:** `GET <formOrigin>/api/custom-field/attestation/jwks` (public EC P-256 keys)
-- **Claims:** `iss`, `aud` (`<customFieldTypeId>` in `live` mode, `'walla:preview'` in `preview` mode), `iat`, `exp`, `jti`, `formId`, `fieldId`, `fieldTypeId`, `versionId`, `mode` (no internal tenant IDs)
-- **Draft values:** In-progress form values are untrusted input and are never signed into the token; use post-submission webhooks for trusted answer data.
+- **Claims & required checks:** `iss`, `aud` (`<customFieldTypeId>`), `iat`, `exp`, `jti`, `formId`, `fieldId`, `fieldTypeId`, `versionId`, `mode` (`'live'`) (no internal tenant IDs). Verifying backends must validate `iss`, `aud`, `exp`, `mode === 'live'`, and the expected `formId`/`fieldId`.
+- **What it does not prove:** This token certifies the published form/field/version context approved at issuance (and access-gate passage if gated); it does **not** by itself prove that the backend request came from an actively rendered Walla iframe, the respondent's identity, or submitted value integrity. Use post-submission webhooks for trusted final answer data.
 
 ### reportError
 

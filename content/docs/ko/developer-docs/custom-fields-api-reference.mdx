@@ -196,11 +196,11 @@ RPC 연결이 수립되지 않은 상태에서 호출하면 에러가 발생합�
 field.getEmbedToken(): Promise<string | null>
 ```
 
-이 커스텀 필드가 현재 Walla에 임베드되어 렌더 중임을 증명하는 단기 **ES256 attestation JWT**(TTL 10분, 호스트 측 60초 캐시)를 on-demand로 요청합니다. 미연결 상태이거나 구형 호스트가 RPC를 지원하지 않으면 예외 없이 `null`을 반환합니다.
+게시된(`live`) 폼에서 발급 시점에 Walla가 승인한 폼·문항·버전 컨텍스트를 서명한 단기 **ES256 attestation JWT**(TTL 10분, 호스트 측 60초 캐시)를 on-demand로 요청합니다. 미리보기 모드이거나 미연결 상태이거나 키가 설정되지 않은 구형 호스트에서는 예외 없이 `null`을 반환합니다.
 
 - **JWKS 엔드포인트:** `GET <formOrigin>/api/custom-field/attestation/jwks` (공개 EC P-256 키)
-- **Claims:** `iss`, `aud` (`live` 모드는 `<customFieldTypeId>`, `preview` 모드는 `'walla:preview'`), `iat`, `exp`, `jti`, `formId`, `fieldId`, `fieldTypeId`, `versionId`, `mode` (내부 테넌트 식별자 미포함)
-- **작성 중 폼 값:** 토큰에 서명되지 않는 untrusted input입니다. 신뢰할 수 있는 응답 데이터는 제출 후 웹훅 경로를 사용하세요.
+- **Claims 및 필수 검증:** `iss`, `aud` (`<customFieldTypeId>`), `iat`, `exp`, `jti`, `formId`, `fieldId`, `fieldTypeId`, `versionId`, `mode` (`'live'`) (내부 테넌트 식별자 미포함). 수신 서비스는 반드시 기대하는 `iss`, `aud`, `exp`, `mode === 'live'`, 필요한 `formId`/`fieldId`를 검증해야 합니다.
+- **보장 범위 제한:** 이 토큰만으로 "현재 Walla에 임베드되어 렌더 중"이라거나 "이 백엔드 요청이 해당 iframe에서 왔다"는 사실, 응답자 신원, 제출값의 무결성까지 인증하지 않습니다. 신뢰할 수 있는 최종 응답 데이터는 제출 후 웹훅 경로를 사용하세요.
 
 ### reportError
 
