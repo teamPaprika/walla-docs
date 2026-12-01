@@ -1,0 +1,65 @@
+---
+title: Ask AI (Agent Cowalla)
+description: Ask AI to create a survey in Walla and review its proposed changes as you build it.
+---
+
+import { Step, Steps } from 'fumadocs-ui/components/steps';
+export const examplePrompt = 'Create a “Workshop Satisfaction Survey” in this workspace. Use a five-point scale for overall satisfaction, a multiple-choice question about which sessions were helpful, and a long-answer question for suggestions.';
+
+Tell **Agent Cowalla** what kind of project you want to create in Walla. It can create the project, add questions, and help you revise it afterward.
+
+## Create and publish a project
+
+<Steps>
+  <Step>
+    ### Open the AI chat
+
+    Open the workspace where you want to create the project and click **Ask AI** at the top of the screen. The **Agent Cowalla** chat opens on the right.
+  </Step>
+  <Step>
+    ### Describe your project
+
+    In your message, explain what the project is for, who will respond, and which questions you want to include. Mention the number of questions or answer formats if you already have them in mind.
+
+    > {examplePrompt}
+
+    If you already have a questionnaire, click **Attach files** to share it as a reference. You can ask, “Create a project based on the questions and answer choices in this document.” You can attach PDF, Word (.docx), Hangul (.hwp, .hwpx), and Excel (.xlsx) files. AI may have trouble reading text in image files.
+  </Step>
+  <Step>
+    ### Review and approve proposed changes
+
+    With **Ask before editing** selected, a card appears for each proposed change. Open **Inputs** to review what will change. If it matches your request, click **Approve and run**.
+
+    Agent Cowalla may propose creating the project and adding questions as separate actions. When another card appears, review it before approving. To change a proposal, click **Decline** and send a new request with the changes you want.
+  </Step>
+  <Step>
+    ### Review and publish your project
+
+    When the work is done, open the project in your workspace and review the questions, answer choices, and required response settings. Make changes in the editor or ask Agent Cowalla to help. For example, you could ask, “Add a question at the end for any additional feedback.” When you’re ready to collect responses, publish the project and share its link.
+  </Step>
+</Steps>
+
+## What you can do with Agent Cowalla
+
+| Area | What you can do |
+| --- | --- |
+| **Questions and logic** | Add, edit, or remove questions and choices, or review and translate their wording. Set page order, required answers, input limits, external validation, email or phone verification, choice quotas, branching, submission, rejection and completion flows, colors, and Next button settings. |
+| **Custom fields** | Build or revise fields, preview and register them, cancel an unregistered build, find and add registered fields, or delete a private team field type. |
+| **Results** | Read submitted responses, calculate counts, percentages, and averages, compare groups, and summarize open-ended answers. |
+| **Automations and integrations** | Check connected automations, their conditions, and their status. Create webhooks for submissions or rejections on published projects. Change their conditions, destinations, or payloads, or turn them on or off. |
+| **Projects** | Find teams, workspaces, and projects and check publishing status and response counts. Create a project from a prompt or attachment, compare drafts with live versions, and publish or republish. |
+| **Help and attachments** | Get help finding or configuring Walla features, and summarize attached documents. |
+
+Use the Walla dashboard to connect email or Google Sheets, edit automations with multiple routes, delete automations, view run history, or download responses and attachments.
+
+Type `@` to choose what to work on or `/` to insert a common request.
+
+<Callout type="warning" title="Caution">
+
+- Agent Cowalla handles Walla-related questions and tasks. Topics such as weather and news are outside its scope.
+- Team settings, your plan, and your permissions affect availability. Some response values may be masked. Phone verification is available on Enterprise.
+- With **Ask before editing**, check the target project and proposed change before approving. Review questions and logic before publishing.
+- New webhooks start disabled. Check the destination URL and the data to be sent before enabling one.
+- Deleting a private team field type preserves saved answers. Questions that use the type lose its functionality.
+
+</Callout>

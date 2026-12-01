@@ -1,0 +1,65 @@
+---
+title: Perguntar à IA (Agent Cowalla)
+description: Saiba como pedir à IA para criar um formulário no Walla e revisar as ações propostas até concluir o formulário.
+---
+
+import { Step, Steps } from 'fumadocs-ui/components/steps';
+export const examplePrompt = 'Crie neste espaço de trabalho um projeto chamado “Pesquisa de satisfação do workshop”. Use uma escala de 1 a 5 para medir a satisfação geral, uma pergunta de múltipla escolha para saber quais sessões foram úteis e uma pergunta aberta de resposta longa para sugestões de melhoria.';
+
+Descreva ao **Agent Cowalla** que tipo de projeto você quer criar no Walla. Ele pode criar o projeto, adicionar perguntas e ajustar um projeto que você já criou.
+
+## Criar e publicar um projeto
+
+<Steps>
+  <Step>
+    ### Abra o chat com a IA
+
+    No espaço de trabalho em que quer criar o projeto, clique em **Perguntar à IA** na parte superior da tela. O chat com o **Agent Cowalla** vai abrir à direita.
+  </Step>
+  <Step>
+    ### Descreva o projeto que você quer criar
+
+    Envie uma mensagem com o objetivo do projeto, quem vai respondê-lo e as perguntas que precisam ser incluídas. Se você já tiver definido o número de perguntas ou o formato das respostas, informe esses detalhes também.
+
+    > {examplePrompt}
+
+    Se você já tiver um questionário, clique em **Anexar arquivos** para adicioná-lo como referência. Em seguida, peça “Crie um projeto com base nas perguntas e nas opções de resposta deste documento”. Você pode anexar arquivos PDF, Word (.docx), Hangul (.hwp, .hwpx) ou Excel (.xlsx). A IA pode não conseguir ler o texto em arquivos de imagem.
+  </Step>
+  <Step>
+    ### Confira e aprove as ações propostas
+
+    Quando o modo de aprovação está definido como **Perguntar antes de editar**, um cartão aparece para cada ação que altera o projeto. Abra **Dados de entrada** para conferir a ação. Se estiver de acordo com o que você pediu, clique em **Aprovar e executar**.
+
+    O Agent Cowalla pode propor a criação do projeto e a inclusão das perguntas em cartões separados. Quando o próximo cartão aparecer, confira os detalhes antes de aprovar. Se quiser ajustar a proposta, clique em **Recusar** e faça um novo pedido com as alterações desejadas.
+  </Step>
+  <Step>
+    ### Revise e publique o projeto
+
+    Quando terminar, abra o projeto criado no espaço de trabalho e confira as perguntas, as opções de resposta e quais campos são obrigatórios. Edite o projeto diretamente no editor ou peça um ajuste ao Agent Cowalla, como “Adicione uma pergunta sobre comentários adicionais no final”. Quando estiver tudo pronto para receber respostas, publique o projeto e compartilhe o link.
+  </Step>
+</Steps>
+
+## O que você pode fazer com o Agent Cowalla
+
+| Área | O que você pode fazer |
+| --- | --- |
+| **Perguntas e lógica** | Adicione, edite ou exclua perguntas e opções e revise ou traduza os textos. Configure ordem das páginas, obrigatoriedade, limites e validação externa, verificação por e-mail ou telefone, cotas, ramificações, envio, desclassificação, telas finais, cores e botão de avançar. |
+| **Campos personalizados** | Crie ou edite campos, confira a prévia e registre-os. Você também pode cancelar uma criação ainda sem registro, adicionar campos já registrados e excluir tipos privados da equipe. |
+| **Análise de resultados** | Consulte respostas, calcule totais, percentuais e médias, compare grupos e resuma respostas abertas. |
+| **Automações e integrações** | Consulte as condições e o status das automações conectadas. Crie webhooks de envio de respostas ou desclassificação em projetos publicados. Altere condições, destino e dados enviados, ou ative e desative webhooks. |
+| **Gerenciamento de projetos** | Consulte equipes, espaços de trabalho, projetos, status de publicação e quantidade de respostas. Crie projetos a partir de um pedido ou anexo, compare rascunhos com versões publicadas e publique ou republique. |
+| **Ajuda e anexos** | Encontre recursos e saiba como configurá-los. Você também pode organizar o conteúdo de documentos anexados. |
+
+Use o painel da Walla para conectar e-mail ou Planilhas Google, editar automações com várias rotas, excluir automações, consultar o histórico de execuções ou baixar respostas e anexos.
+
+Digite `@` para indicar no que você quer trabalhar e `/` para inserir um pedido frequente.
+
+<Callout type="warning" title="Atenção">
+
+- O Agent Cowalla atende a perguntas e tarefas relacionadas à Walla. Perguntas gerais sobre previsão do tempo ou notícias estão fora do escopo.
+- A disponibilidade depende das configurações da equipe, do plano e das permissões. Alguns valores das respostas podem ficar ocultos. A verificação por telefone está disponível no Enterprise.
+- Com **Perguntar antes de editar**, confira o projeto e as alterações antes de aprovar. Revise as perguntas e a lógica antes de publicar.
+- Webhooks novos são salvos desativados. Confira a URL de destino e os dados antes de ativar um webhook.
+- Excluir um tipo de campo privado preserva as respostas salvas. As perguntas que usam o tipo perdem a funcionalidade dele.
+
+</Callout>

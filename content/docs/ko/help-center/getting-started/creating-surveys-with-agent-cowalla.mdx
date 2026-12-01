@@ -1,0 +1,81 @@
+---
+title: AI에게 질문하기 (Agent Cowalla)
+description: 왈라에서 AI에게 설문 만들기를 요청하고, 제안된 작업을 확인해 설문을 완성하는 방법을 알아보세요.
+---
+
+import { Step, Steps } from 'fumadocs-ui/components/steps';
+export const examplePrompt = '이 워크스페이스에 ‘워크숍 만족도 조사’를 만들어 주세요. 전체 만족도는 5점 척도로, 도움이 된 세션은 객관식으로, 개선 의견은 장문형으로 받아 주세요.';
+
+왈라의 **에이전트 코왈라**에게 만들고 싶은 프로젝트를 설명해 보세요. 프로젝트를 만들고 문항을 추가하거나, 이미 만든 프로젝트도 수정해 달라고 요청할 수 있어요.
+
+## 인터랙티브 가이드
+
+예시 화면에서 분홍색으로 표시된 곳을 눌러 프로젝트 만들기 흐름을 확인해 보세요.
+
+<InteractiveTour tourId="agent-cowalla" />
+
+## 프로젝트 만들기와 게시하기
+
+<Steps>
+  <Step>
+    ### AI 대화창 열기
+
+    프로젝트를 만들 워크스페이스에서 화면 상단의 **AI에게 질문**을 클릭하세요. 오른쪽에 **에이전트 코왈라** 대화창이 열려요.
+
+    <img src="/images/guides/getting-started/agent-cowalla/01-ask-ai.png" alt="워크스페이스 상단에 AI에게 질문 버튼이 표시된 화면" width={1728} height={996} loading="lazy" style={{width: "100%", height: "auto", borderRadius: "8px", marginTop: "12px", marginBottom: "12px", border: "1px solid var(--border)"}} />
+
+    <img src="/images/guides/getting-started/agent-cowalla/02-chat-panel.png" alt="워크스페이스 오른쪽에 에이전트 코왈라 대화창이 열린 화면" width={1728} height={996} loading="lazy" style={{width: "100%", height: "auto", borderRadius: "8px", marginTop: "12px", marginBottom: "12px", border: "1px solid var(--border)"}} />
+  </Step>
+  <Step>
+    ### 만들고 싶은 프로젝트 설명하기
+
+    프로젝트의 목적과 응답 대상, 꼭 넣을 질문을 메시지에 적어 보내세요. 문항 수나 응답 형식이 정해져 있다면 함께 알려주세요.
+
+    > {examplePrompt}
+
+    기존 질문지가 있다면 **파일 첨부**를 눌러 참고 자료로 추가한 뒤 “이 문서의 질문과 선택지를 바탕으로 프로젝트를 만들어 주세요”라고 요청하세요. PDF, Word(.docx), 한글(.hwp, .hwpx), Excel(.xlsx) 파일을 첨부할 수 있어요. 단, 이미지 파일에 있는 글자는 AI가 인식하지 못할 수 있어요.
+
+    <img src="/images/guides/getting-started/agent-cowalla/03-project-request.png" alt="에이전트 코왈라의 메시지 입력란에 워크숍 만족도 조사 요청을 작성한 화면" width={1728} height={996} loading="lazy" style={{width: "100%", height: "auto", borderRadius: "8px", marginTop: "12px", marginBottom: "12px", border: "1px solid var(--border)"}} />
+  </Step>
+  <Step>
+    ### 제안된 작업 확인하고 승인하기
+
+    승인 방식이 **변경 전 확인**이면 변경 작업마다 확인 카드가 표시돼요. **입력 내용**을 열어 작업을 확인하고, 요청한 내용과 맞으면 **승인하고 실행**을 클릭하세요.
+
+    프로젝트 만들기와 문항 추가가 각각 제안될 수 있어요. 다음 작업 카드가 나타나면 내용을 확인한 뒤 승인하세요. 제안을 수정하고 싶다면 **거부**를 누르고 원하는 내용으로 다시 요청할 수 있어요.
+
+    <img src="/images/guides/getting-started/agent-cowalla/04-approve-request.png" alt="작업 카드에서 승인하고 실행 버튼이 강조된 화면" width={1728} height={996} loading="lazy" style={{width: "100%", height: "auto", borderRadius: "8px", marginTop: "12px", marginBottom: "12px", border: "1px solid var(--border)"}} />
+  </Step>
+  <Step>
+    ### 프로젝트 확인하고 게시하기
+
+    작업이 끝나면 워크스페이스에서 생성된 프로젝트를 열고 문항, 선택지, 필수 응답 설정을 확인하세요. 편집 화면에서 직접 수정하거나 에이전트 코왈라에게 “마지막에 추가 의견을 묻는 문항을 넣어 주세요”처럼 요청할 수 있어요. 응답을 받을 준비가 되면 프로젝트를 게시하고 링크를 공유하세요.
+
+    <img src="/images/guides/getting-started/agent-cowalla/05-created-project.png" alt="워크스페이스의 미게시 영역에 생성된 워크숍 만족도 조사 프로젝트" width={1728} height={996} loading="lazy" style={{width: "100%", height: "auto", borderRadius: "8px", marginTop: "12px", marginBottom: "12px", border: "1px solid var(--border)"}} />
+  </Step>
+</Steps>
+
+## 에이전트 코왈라로 할 수 있는 작업
+
+| 분야 | 할 수 있는 작업 |
+| --- | --- |
+| <strong className="whitespace-nowrap">문항·로직</strong> | 문항과 선택지를 추가·수정·삭제하고, 문구를 검토하거나 번역해요. 페이지 순서, 필수 응답, 입력값 제한·외부 검증, 이메일·전화번호 인증, 선택지별 정원, 분기·제출·탈락·완료 흐름, 색상과 다음 버튼을 설정해요. |
+| <strong className="whitespace-nowrap">커스텀 필드</strong> | 필드를 만들거나 수정해 미리 보고 등록해요. 등록 전 제작을 취소하거나, 기존 필드를 찾아 추가하고 팀 전용 유형을 삭제할 수도 있어요. |
+| <strong className="whitespace-nowrap">결과 분석</strong> | 제출된 응답을 조회해 건수·비율·평균을 집계하고, 그룹별로 비교하거나 주관식 답변을 요약해요. |
+| <strong className="whitespace-nowrap">자동화·연동</strong> | 연결된 자동화의 조건과 상태를 확인해요. 게시된 프로젝트에서 응답 제출·탈락을 기준으로 웹훅을 만들고, 조건·주소·전송 항목을 바꾸거나 켜고 꺼요. |
+| <strong className="whitespace-nowrap">프로젝트</strong> | 팀·워크스페이스·프로젝트를 찾고 게시 상태와 응답 수를 확인해요. 요청이나 첨부 문서로 프로젝트를 만들고, 초안과 게시본을 비교하거나 게시·다시 게시해요. |
+| <strong className="whitespace-nowrap">사용법·문서</strong> | 기능의 메뉴 위치와 설정 방법을 안내하고 첨부 문서의 내용을 정리해요. |
+
+이메일·구글시트 연동, 여러 경로의 자동화 편집, 자동화 삭제·실행 기록 확인, 응답·첨부 파일 다운로드는 왈라 대시보드에서 할 수 있어요.
+
+대화창에서 `@`로 작업 대상을 지정하고, `/`로 자주 쓰는 요청을 불러올 수 있어요.
+
+<Callout type="warning" title="주의">
+
+- 왈라 관련 질문과 작업을 지원해요. 날씨나 뉴스처럼 왈라와 무관한 질문에는 답하지 않아요.
+- 사용 범위는 팀 설정·요금제·내 권한에 따라 달라요. 일부 응답 값은 가려질 수 있어요. 전화번호 인증은 Enterprise 플랜에서 제공해요.
+- **변경 전 확인**에서는 대상 프로젝트와 변경 내용을 확인하고 승인하세요. 게시 전에는 문항과 로직을 검토하세요.
+- 새 웹훅은 꺼진 상태로 저장돼요. 켜기 전에 수신 URL과 전송 항목을 확인하세요.
+- 팀 전용 필드 유형을 삭제하면 저장된 응답은 보존돼요. 그 유형을 쓰는 문항에서는 해당 기능을 사용할 수 없어요.
+
+</Callout>
