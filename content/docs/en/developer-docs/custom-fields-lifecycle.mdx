@@ -14,8 +14,10 @@ When the host form loads your custom field, the following sequence occurs:
 1. The host creates an `<iframe>` with your render URL and appends `?fieldId=xxx` to the URL
 2. Your iframe loads and the SDK constructor runs, starting to listen for a `MessagePort`
 3. The host creates a `MessageChannel`, transfers one port to your iframe via `postMessage`
-4. The SDK receives the port and establishes a Cap'n Web RPC session
+4. The SDK verifies `event.source === window.parent` and the host origin (`allowedOrigins` or the default Walla allowlist), then establishes a Cap'n Web RPC session
 5. The host calls `init()` on your field with the full initialization payload
+
+> When your custom field backend needs proof that a request originates from a field actively rendered in Walla, call `await field.getEmbedToken()` to obtain an on-demand ES256 attestation JWT and verify it against `GET <formOrigin>/api/custom-field/attestation/jwks`. In-progress form values are never signed into the token — use post-submission webhooks for trusted answer data.
 
 All of this happens automatically — you only need to register your `onInit` callback.
 

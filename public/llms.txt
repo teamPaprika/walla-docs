@@ -120,10 +120,10 @@ field.setHeight(document.body.scrollHeight);
 ## Constructor
 
 ```typescript
-new WallaField(options?: { debug?: boolean })
+new WallaField(options?: { debug?: boolean; allowedOrigins?: readonly string[] })
 ```
 
-Auto-extracts `fieldId` from URL param `?fieldId=xxx`. Waits for MessagePort from host.
+Auto-extracts `fieldId` from URL param `?fieldId=xxx`. Verifies `event.source === window.parent` and `event.origin` against Walla host allowlist (or `allowedOrigins`) before accepting MessagePort.
 
 ## Callbacks (Host → iframe)
 
@@ -142,6 +142,7 @@ field.onFormValuesChanged(cb: (values: Record<string, unknown>) => void)
 field.setValue(value: unknown)                // Host auto-saves. 64KB limit, 50ms debounce.
 field.setHeight(height: number)              // Clamped 0-5000, throttled 100ms.
 await field.uploadBlob(data, mimeType, filename?) // Returns { url }
+await field.getEmbedToken()                  // Returns ES256 attestation JWT or null (10m TTL, 60s host cache). Verify via GET <formOrigin>/api/custom-field/attestation/jwks
 field.reportError({ message, recoverable })  // Message max 500 chars.
 field.destroy()                              // Dispose RPC session.
 ```

@@ -22,10 +22,11 @@ const field = new WallaField(options?: WallaFieldOptions);
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
 | `options.debug` | `boolean` | `false` | Log all RPC messages to the browser console |
+| `options.allowedOrigins` | `readonly string[]` | Walla domains + localhost | Override allowed host origins for initial port transfer |
 
 The constructor automatically:
 - Extracts `fieldId` from the URL query parameter (`?fieldId=xxx`)
-- Listens for the host's `MessagePort` transfer
+- Listens for the host's `MessagePort` transfer from `window.parent` and an allowed origin
 - Establishes a Cap'n Web RPC session when the port is received
 
 ## Callbacks
@@ -189,6 +190,18 @@ const { url } = await field.uploadBlob(buffer, 'image/png', 'signature.png');
 
 Throws if the RPC connection is not established.
 
+### getEmbedToken
+
+```typescript
+field.getEmbedToken(): Promise<string | null>
+```
+
+Requests an on-demand short-lived **ES256 attestation JWT** (10-minute TTL, cached 60s on the host) proving this custom field is rendered inside Walla. Returns `null` without throwing when not connected or when running inside an older host that does not support `getEmbedToken`.
+
+- **JWKS endpoint:** `GET <formOrigin>/api/custom-field/attestation/jwks` (public EC P-256 keys)
+- **Claims:** `iss`, `aud` (`<customFieldTypeId>` in `live` mode, `'walla:preview'` in `preview` mode), `iat`, `exp`, `jti`, `formId`, `fieldId`, `fieldTypeId`, `versionId`, `mode` (no internal tenant IDs)
+- **Draft values:** In-progress form values are untrusted input and are never signed into the token; use post-submission webhooks for trusted answer data.
+
 ### reportError
 
 ```typescript
@@ -316,6 +329,7 @@ Returns the SDK version string (e.g., `'0.2.0'`).
 ```typescript
 interface WallaFieldOptions {
   debug?: boolean;
+  allowedOrigins?: readonly string[];
 }
 ```
 
@@ -470,6 +484,7 @@ interface HostRpcApi {
   setHeight(height: number): void;
   uploadBlob(data: ArrayBuffer, mimeType: string, filename?: string): Promise<{ url: string }>;
   reportError(error: { message: string; recoverable: boolean }): void;
+  getEmbedToken(): Promise<string | null>;
 }
 ```
 

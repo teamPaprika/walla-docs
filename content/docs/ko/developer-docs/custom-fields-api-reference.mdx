@@ -22,10 +22,11 @@ const field = new WallaField(options?: WallaFieldOptions);
 | 파라미터 | 타입 | 기본값 | 설명 |
 |---------|------|-------|------|
 | `options.debug` | `boolean` | `false` | 모든 RPC 메시지를 브라우저 콘솔에 출력 |
+| `options.allowedOrigins` | `readonly string[]` | Walla 도메인 + localhost | 초기 포트 수신을 허용할 호스트 오리진 목록 재정의 |
 
 생성자가 자동으로 수행하는 작업:
 - URL 쿼리 파라미터에서 `fieldId` 추출 (`?fieldId=xxx`)
-- 호스트의 `MessagePort` 전달 대기
+- 호스트(`event.source === window.parent`) 및 허용 오리진으로부터 `MessagePort` 전달 대기
 - 포트 수신 시 Cap'n Web RPC 세션 수립
 
 ## 콜백
@@ -189,6 +190,18 @@ const { url } = await field.uploadBlob(buffer, 'image/png', 'signature.png');
 
 RPC 연결이 수립되지 않은 상태에서 호출하면 에러가 발생합니다.
 
+### getEmbedToken
+
+```typescript
+field.getEmbedToken(): Promise<string | null>
+```
+
+이 커스텀 필드가 현재 Walla에 임베드되어 렌더 중임을 증명하는 단기 **ES256 attestation JWT**(TTL 10분, 호스트 측 60초 캐시)를 on-demand로 요청합니다. 미연결 상태이거나 구형 호스트가 RPC를 지원하지 않으면 예외 없이 `null`을 반환합니다.
+
+- **JWKS 엔드포인트:** `GET <formOrigin>/api/custom-field/attestation/jwks` (공개 EC P-256 키)
+- **Claims:** `iss`, `aud` (`live` 모드는 `<customFieldTypeId>`, `preview` 모드는 `'walla:preview'`), `iat`, `exp`, `jti`, `formId`, `fieldId`, `fieldTypeId`, `versionId`, `mode` (내부 테넌트 식별자 미포함)
+- **작성 중 폼 값:** 토큰에 서명되지 않는 untrusted input입니다. 신뢰할 수 있는 응답 데이터는 제출 후 웹훅 경로를 사용하세요.
+
 ### reportError
 
 ```typescript
@@ -316,6 +329,7 @@ SDK 버전 문자열을 반환합니다 (예: `'0.2.0'`).
 ```typescript
 interface WallaFieldOptions {
   debug?: boolean;
+  allowedOrigins?: readonly string[];
 }
 ```
 
@@ -470,6 +484,7 @@ interface HostRpcApi {
   setHeight(height: number): void;
   uploadBlob(data: ArrayBuffer, mimeType: string, filename?: string): Promise<{ url: string }>;
   reportError(error: { message: string; recoverable: boolean }): void;
+  getEmbedToken(): Promise<string | null>;
 }
 ```
 
