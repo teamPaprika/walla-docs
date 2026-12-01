@@ -1,3 +1,4 @@
+import agentCowallaTour from './agent-cowalla.json';
 import projectPermissionsTour from './project-permissions.json';
 import responseAccessTour from './response-access.json';
 
@@ -31,6 +32,7 @@ export interface TourData {
 export const TOURS: Record<string, TourData> = {
   'project-permissions': projectPermissionsTour as TourData,
   'response-access': responseAccessTour as TourData,
+  'agent-cowalla': agentCowallaTour as TourData,
 };
 
 export type TourId = keyof typeof TOURS;

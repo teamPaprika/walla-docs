@@ -1,0 +1,97 @@
+{
+  "id": "agent-cowalla",
+  "title": "Agent Cowalla로 설문 만들기 둘러보기",
+  "steps": [
+    {
+      "id": "open-chat",
+      "title": "AI 대화창 열기",
+      "description": "워크스페이스 상단의 ‘AI에게 질문’을 누르세요.",
+      "image": "/images/guides/tours/agent-cowalla/step-01.png",
+      "alt": "워크스페이스 상단에 AI에게 질문 버튼이 표시된 화면",
+      "actionLabel": "AI에게 질문",
+      "hotspot": {
+        "x": 89.84,
+        "y": 0.33,
+        "width": 6.23,
+        "height": 4.23
+      }
+    },
+    {
+      "id": "enter-request",
+      "title": "설문 요청 작성하기",
+      "description": "메시지 입력란을 눌러 예시 요청을 확인해 보세요. 설문 이름과 원하는 문항을 함께 적을 수 있어요.",
+      "image": "/images/guides/tours/agent-cowalla/step-02.png",
+      "alt": "오른쪽에 Agent Cowalla 대화창과 빈 메시지 입력란이 열린 화면",
+      "actionLabel": "메시지 입력란",
+      "hotspot": {
+        "x": 78.59,
+        "y": 89.24,
+        "width": 20.31,
+        "height": 5.04
+      }
+    },
+    {
+      "id": "send-request",
+      "title": "메시지 보내기",
+      "description": "워크숍 만족도 조사 요청을 확인하고 전송 버튼을 누르세요.",
+      "image": "/images/guides/tours/agent-cowalla/step-03.png",
+      "alt": "설문 이름과 문항 세 가지를 메시지에 입력한 화면",
+      "actionLabel": "메시지 보내기",
+      "hotspot": {
+        "x": 96.59,
+        "y": 94.18,
+        "width": 2.31,
+        "height": 4.03
+      }
+    },
+    {
+      "id": "approve-form",
+      "title": "설문 생성 승인하기",
+      "description": "작업 카드의 ‘입력 내용’에서 설문 이름을 확인한 뒤 ‘승인하고 실행’을 누르세요.",
+      "image": "/images/guides/tours/agent-cowalla/step-04.png",
+      "alt": "설문 만들기 작업 카드의 입력 내용과 승인 버튼이 표시된 화면",
+      "actionLabel": "설문 만들기 승인",
+      "hotspot": {
+        "x": 93.28,
+        "y": 39.05,
+        "width": 5.27,
+        "height": 3.83
+      }
+    },
+    {
+      "id": "approve-questions",
+      "title": "문항 추가 승인하기",
+      "description": "추가할 문항 세 가지를 확인하고 ‘승인하고 실행’을 누르세요.",
+      "image": "/images/guides/tours/agent-cowalla/step-05.png",
+      "alt": "문항 세 가지의 제목과 응답 형식이 표시된 작업 카드",
+      "actionLabel": "문항 추가 승인",
+      "hotspot": {
+        "x": 93.28,
+        "y": 49.73,
+        "width": 5.27,
+        "height": 3.83
+      }
+    },
+    {
+      "id": "open-form",
+      "title": "생성된 설문 열기",
+      "description": "대화창의 ‘설문 열기’를 누르세요.",
+      "image": "/images/guides/tours/agent-cowalla/step-06.png",
+      "alt": "설문과 문항 생성이 완료되어 설문 열기 버튼이 표시된 화면",
+      "actionLabel": "설문 열기",
+      "hotspot": {
+        "x": 78.94,
+        "y": 24.87,
+        "width": 5.17,
+        "height": 3.83
+      }
+    },
+    {
+      "id": "review-form",
+      "title": "생성된 문항 확인하기",
+      "description": "편집 화면에서 문항과 선택지를 확인하세요. 필요한 내용은 게시 전에 수정할 수 있어요.",
+      "image": "/images/guides/tours/agent-cowalla/step-07.png",
+      "alt": "워크숍 만족도 조사와 생성된 문항 세 가지가 표시된 설문 편집 화면"
+    }
+  ]
+}
