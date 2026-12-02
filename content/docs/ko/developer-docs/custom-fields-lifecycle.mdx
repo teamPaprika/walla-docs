@@ -14,8 +14,10 @@ description: 커스텀 필드의 라이프사이클, 통신 프로토콜, 데이
 1. 호스트가 렌더 URL로 `<iframe>`을 생성하고 URL에 `?fieldId=xxx`를 추가합니다
 2. iframe이 로드되면 SDK 생성자가 실행되어 `MessagePort` 수신을 대기합니다
 3. 호스트가 `MessageChannel`을 생성하고 `postMessage`를 통해 포트를 iframe에 전달합니다
-4. SDK가 포트를 수신하여 Cap'n Web RPC 세션을 수립합니다
+4. SDK가 발신 창(`event.source === window.parent`)과 호스트 오리진(`allowedOrigins` 재정의 또는 기본 Walla 오리진 + `additionalAllowedOrigins`)을 검증한 뒤 Cap'n Web RPC 세션을 수립합니다
 5. 호스트가 전체 초기화 페이로드와 함께 필드의 `init()`을 호출합니다
+
+> 게시된(`live`) 폼에서는 `await field.getEmbedToken()`으로 발급 시점에 Walla가 승인한 폼·문항·버전 컨텍스트가 서명된 ES256 attestation JWT를 발급받아(미리보기·미지원 호스트는 `null`) `GET <formOrigin>/api/custom-field/attestation/jwks`로 서명을 검증할 수 있습니다. 수신 서비스는 `iss`, `aud`, `exp`, `mode === 'live'`, 필요한 `formId`/`fieldId`를 확인해야 하며, 토큰만으로 요청 출처(해당 iframe에서 왔는지)·응답자 신원·제출값을 인증하지 않으므로 최종 응답 데이터는 제출 후 웹훅을 사용하세요.
 
 이 모든 과정은 자동으로 이루어집니다 — `onInit` 콜백만 등록하면 됩니다.
 

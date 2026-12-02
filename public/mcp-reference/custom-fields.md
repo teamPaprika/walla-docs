@@ -161,6 +161,14 @@ Creating a type past the limit fails with `payment_required` and a short, user-f
 - You cannot change which version an existing field is pinned to after the fact (`customFieldVersionId` on a placed field), beyond choosing the version at the time you add it.
 - You cannot author the field's runtime behavior or read its stored response values through this reference.
 
+## Embed attestation (`getEmbedToken` and JWKS)
+
+On published (`live`) forms, a custom field can call `await field.getEmbedToken()` (SDK 0.4.0+) to obtain an on-demand **ES256 JWT** (10-minute TTL, cached 60s on the host) signed with Walla's approved form, field, and version context at issuance time. It returns `null` in preview mode, when unconfigured, or on older hosts.
+
+- **JWKS endpoint:** `GET /api/custom-field/attestation/jwks` on the form origin returns the public EC P-256 keys (`use: "sig"`, `alg: "ES256"`).
+- **Claims & required checks:** `iss`, `aud` (`<customFieldTypeId>`), `iat`, `exp`, `jti`, `formId`, `fieldId`, `fieldTypeId`, `versionId`, `mode` (`"live"`) — internal tenant identifiers (`teamId`, `workspaceId`) are omitted. Verifying backends must validate `iss`, `aud`, `exp`, `mode === "live"`, and the expected `formId`/`fieldId`.
+- **Scope boundaries:** The JWT certifies the published form/field/version context at issuance (and gate passage when the form has access gates). By itself it does not prove that a request originated from an active Walla iframe, the respondent's identity, or the authenticity of submitted values; use post-submission webhooks for trusted final answer data.
+
 ## Related references
 
 - `walla://reference/field-types` — the catalog of built-in (non-custom) field types and their shapes.
