@@ -22,7 +22,8 @@ const field = new WallaField(options?: WallaFieldOptions);
 | 파라미터 | 타입 | 기본값 | 설명 |
 |---------|------|-------|------|
 | `options.debug` | `boolean` | `false` | 모든 RPC 메시지를 브라우저 콘솔에 출력 |
-| `options.allowedOrigins` | `readonly string[]` | Walla 도메인 + localhost | 초기 포트 수신을 허용할 호스트 오리진 목록 재정의 |
+| `options.allowedOrigins` | `readonly string[]` | `*.walla.my`, `*.wallaform.com`, `localhost` | 기본 허용 정책을 정확히 일치하는 오리진 목록으로 대체 (`OFFICIAL_WALLA_ORIGINS` 전달 시 `dev.walla.my`·`localhost` 제외) |
+| `options.additionalAllowedOrigins` | `readonly string[]` | `undefined` | 기본 정책(`*.walla.my`·`localhost` 포함)을 유지한 채 추가 커스텀 도메인 오리진 허용 |
 
 생성자가 자동으로 수행하는 작업:
 - URL 쿼리 파라미터에서 `fieldId` 추출 (`?fieldId=xxx`)
@@ -330,6 +331,7 @@ SDK 버전 문자열을 반환합니다 (예: `'0.2.0'`).
 interface WallaFieldOptions {
   debug?: boolean;
   allowedOrigins?: readonly string[];
+  additionalAllowedOrigins?: readonly string[];
 }
 ```
 

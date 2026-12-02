@@ -120,10 +120,10 @@ field.setHeight(document.body.scrollHeight);
 ## Constructor
 
 ```typescript
-new WallaField(options?: { debug?: boolean; allowedOrigins?: readonly string[] })
+new WallaField(options?: { debug?: boolean; allowedOrigins?: readonly string[]; additionalAllowedOrigins?: readonly string[] })
 ```
 
-Auto-extracts `fieldId` from URL param `?fieldId=xxx`. Verifies `event.source === window.parent` and `event.origin` against Walla host allowlist (or `allowedOrigins`) before accepting MessagePort.
+Auto-extracts `fieldId` from URL param `?fieldId=xxx`. Verifies `event.source === window.parent` and `event.origin` against Walla host allowlist + `additionalAllowedOrigins` (or strict `allowedOrigins` override) before accepting MessagePort.
 
 ## Callbacks (Host → iframe)
 

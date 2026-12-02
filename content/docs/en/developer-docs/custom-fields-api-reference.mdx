@@ -22,7 +22,8 @@ const field = new WallaField(options?: WallaFieldOptions);
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
 | `options.debug` | `boolean` | `false` | Log all RPC messages to the browser console |
-| `options.allowedOrigins` | `readonly string[]` | Walla domains + localhost | Override allowed host origins for initial port transfer |
+| `options.allowedOrigins` | `readonly string[]` | `*.walla.my`, `*.wallaform.com`, `localhost` | Replace the default origin policy with an exact list (`OFFICIAL_WALLA_ORIGINS` pins production Walla hosts only, excluding `dev.walla.my` and `localhost`) |
+| `options.additionalAllowedOrigins` | `readonly string[]` | `undefined` | Add extra exact host origins on top of the default policy (keeping `*.walla.my`, `*.wallaform.com`, and `localhost`) |
 
 The constructor automatically:
 - Extracts `fieldId` from the URL query parameter (`?fieldId=xxx`)
@@ -330,6 +331,7 @@ Returns the SDK version string (e.g., `'0.2.0'`).
 interface WallaFieldOptions {
   debug?: boolean;
   allowedOrigins?: readonly string[];
+  additionalAllowedOrigins?: readonly string[];
 }
 ```
 
